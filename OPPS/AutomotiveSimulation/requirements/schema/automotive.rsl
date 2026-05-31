@@ -1,0 +1,76 @@
+// TRLC Requirement Schema for Automotive OOP Simulation
+// Defines requirement types and their attributes
+
+package Automotive_Requirements
+
+// Enumeration types (must be defined before use)
+enum Status_Type {
+    Draft
+    Approved
+    Implemented
+    Verified
+}
+
+enum Priority_Type {
+    Critical
+    High
+    Medium
+    Low
+}
+
+enum Category_Type {
+    Functional
+    Non_Functional
+    Design
+    Interface
+}
+
+enum Verification_Type {
+    Test
+    Inspection
+    Analysis
+    Demonstration
+}
+
+enum OOP_Concept_Type {
+    Abstraction
+    Encapsulation
+    Inheritance
+    Polymorphism
+    Composition
+}
+
+// Base requirement type for software requirements
+type Software_Requirement {
+    description String
+    rationale   optional String
+    status      Status_Type
+    priority    Priority_Type
+    category    Category_Type
+    verification_method Verification_Type
+}
+
+// Requirement type for OOP design requirements
+type OOP_Requirement extends Software_Requirement {
+    oop_concept  OOP_Concept_Type
+    design_pattern optional String
+}
+
+// Requirement type for DSA requirements
+type DSA_Requirement extends Software_Requirement {
+    data_structure  optional String
+    algorithm       optional String
+    complexity      optional String
+}
+
+// Requirement type for GUI requirements
+type GUI_Requirement extends Software_Requirement {
+    gui_component   String
+    interaction     optional String
+}
+
+// Validation checks
+checks Software_Requirement {
+    len(description) >= 10
+        , warning "Description should be at least 10 characters"
+}

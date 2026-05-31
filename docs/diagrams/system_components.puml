@@ -1,0 +1,73 @@
+@startuml system_components
+!theme plain
+skinparam componentFontSize 12
+skinparam packageFontSize 13
+skinparam linetype ortho
+
+title Automotive OOP Simulation - System Architecture
+
+package "Build System (Bazel)" as build {
+    [MODULE.bazel] as module
+    [rules_cc] as rcc
+    [rules_python] as rpy
+    [rules_doxygen] as rdox
+}
+
+package "Application" as app {
+    package "Core Library" as core {
+        [Vehicle (Abstract)] as vehicle
+        [Car / Truck / Motorcycle] as vehicles
+        [Engine] as engine
+        [FleetManager] as fleet
+    }
+
+    package "GUI" as gui {
+        [SimulationGUI] as simgui
+        [Dear ImGui + GLFW] as imgui
+    }
+}
+
+package "Requirements & Tracing" as req {
+    [TRLC Schema (.rsl)] as schema
+    [Requirements (.trlc)] as trlc
+    [Lobster Tracing] as lobster
+    [Traceability Report] as report
+}
+
+package "Documentation" as docs {
+    [Sphinx + Breathe] as sphinx
+    [Doxygen XML] as doxy
+    [PlantUML Diagrams] as puml
+    [HTML Output] as html
+}
+
+' Build dependencies
+module --> rcc
+module --> rpy
+module --> rdox
+
+' Application flow
+simgui --> fleet : manages
+fleet --> vehicle : stores
+vehicles --|> vehicle : inherits
+engine --* vehicles : composed in
+simgui --> imgui : renders via
+
+' Tracing flow
+trlc --> schema : validates against
+lobster --> trlc : extracts from
+lobster --> core : traces to
+lobster --> report : generates
+
+' Documentation flow
+doxy --> core : extracts from
+sphinx --> doxy : integrates via Breathe
+sphinx --> puml : includes diagrams
+sphinx --> html : produces
+
+' Build produces
+rcc --> app : compiles
+rpy --> req : runs tools
+rdox --> doxy : generates
+
+@enduml

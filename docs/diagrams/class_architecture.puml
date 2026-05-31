@@ -1,0 +1,155 @@
+@startuml class_architecture
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam packageFontSize 14
+skinparam linetype ortho
+
+title Automotive OOP Simulation - Class Architecture
+
+package "automotive" {
+
+    abstract class Vehicle {
+        +{abstract} accelerate(amount: double): void
+        +{abstract} brake(amount: double): void
+        +{abstract} getFuelConsumptionRate(): double
+        +{abstract} getType(): string
+        +update(delta_time: double): void
+        +getInfo(): string
+        #make_: string
+        #model_: string
+        #year_: int
+        #max_speed_: double
+        #current_speed_: double
+        #fuel_level_: double
+        #state_: State
+        #odometer_: double
+    }
+
+    enum "Vehicle::FuelType" as FuelType {
+        Petrol
+        Diesel
+        Electric
+        Hybrid
+    }
+
+    enum "Vehicle::State" as State {
+        Parked
+        Idle
+        Moving
+        Accelerating
+        Braking
+    }
+
+    class Car {
+        +accelerate(amount: double): void
+        +brake(amount: double): void
+        +toggleTurbo(): void
+        +getNumDoors(): int
+        -num_doors_: int
+        -drive_type_: DriveType
+        -turbo_active_: bool
+    }
+
+    class Truck {
+        +accelerate(amount: double): void
+        +brake(amount: double): void
+        +loadCargo(weight: double): void
+        +unloadCargo(weight: double): void
+        -cargo_weight_: double
+        -max_cargo_: double
+        -trailer_attached_: bool
+    }
+
+    class Motorcycle {
+        +accelerate(amount: double): void
+        +brake(amount: double): void
+        +wheelie(): void
+        -style_: Style
+        -engine_cc_: int
+        -lean_angle_: double
+    }
+
+    class Engine {
+        +start(): void
+        +stop(): void
+        +rev(throttle: double): void
+        +coolDown(amount: double): void
+        -type_: Type
+        -horsepower_: double
+        -torque_: double
+        -rpm_: double
+        -temperature_: double
+        -running_: bool
+    }
+
+    class FleetManager {
+        +addVehicle(vehicle: shared_ptr<Vehicle>): void
+        +removeVehicle(index: int): void
+        +sortBySpeed(): void
+        +sortByFuel(): void
+        +searchByMake(make: string): vector
+        +push(vehicle: shared_ptr<Vehicle>): void
+        +pop(): shared_ptr<Vehicle>
+        +enqueue(vehicle: shared_ptr<Vehicle>): void
+        +dequeue(): shared_ptr<Vehicle>
+        -head_: FleetNode*
+        -tail_: FleetNode*
+        -size_: int
+    }
+
+    class "FleetManager::FleetNode" as FleetNode {
+        +vehicle: shared_ptr<Vehicle>
+        +next: FleetNode*
+        +prev: FleetNode*
+    }
+}
+
+package "automotive::gui" {
+    class SimulationGUI {
+        +run(): void
+        +render(): void
+        -fleet_manager_: FleetManager
+        -selected_vehicle_: int
+        -simulation_running_: bool
+    }
+}
+
+' Inheritance
+Vehicle <|-- Car : extends
+Vehicle <|-- Truck : extends
+Vehicle <|-- Motorcycle : extends
+
+' Composition
+Car *-- Engine : has-a
+Truck *-- Engine : has-a
+Motorcycle *-- Engine : has-a
+
+' Aggregation
+FleetManager *-- FleetNode : manages
+FleetNode o-- Vehicle : references
+
+' Usage
+SimulationGUI --> FleetManager : uses
+Vehicle -- FuelType
+Vehicle -- State
+
+note bottom of FleetManager
+  **DSA Concepts:**
+  • Doubly Linked List (FleetNode)
+  • Stack (push/pop)
+  • Queue (enqueue/dequeue)
+  • Bubble Sort (by speed)
+  • Insertion Sort (by fuel)
+  • Linear Search (by make)
+end note
+
+note bottom of Vehicle
+  **OOP Concepts:**
+  • Abstraction (pure virtual)
+  • Encapsulation (protected members)
+  • Inheritance (Car, Truck, Motorcycle)
+  • Polymorphism (virtual dispatch)
+end note
+
+@enduml

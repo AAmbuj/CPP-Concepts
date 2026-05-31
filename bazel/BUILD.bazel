@@ -1,0 +1,35 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+exports_files(
+    ["sphinx_build_main.py"],
+    visibility = ["//docs:__pkg__"],
+)
+
+# Lobster-TRLC wrapper: extracts tracing items from TRLC requirements
+# Tool source: https://github.com/bmw-software-engineering/lobster
+# Uses a custom wrapper to handle split namespace packages
+py_binary(
+    name = "lobster_trlc_wrapper",
+    srcs = ["lobster_trlc_main.py"],
+    main = "lobster_trlc_main.py",
+    deps = [
+        "@automotive_pip_deps//bmw_lobster_tool_trlc",
+        "@automotive_pip_deps//bmw_lobster_core",
+        "@automotive_pip_deps//trlc",
+    ],
+    legacy_create_init = False,
+    visibility = ["//visibility:public"],
+)
+
+# Lobster-Report wrapper: generates traceability HTML reports
+# Tool source: https://github.com/bmw-software-engineering/lobster
+py_binary(
+    name = "lobster_report_wrapper",
+    srcs = ["lobster_report_main.py"],
+    main = "lobster_report_main.py",
+    deps = [
+        "@automotive_pip_deps//bmw_lobster_core",
+    ],
+    legacy_create_init = False,
+    visibility = ["//visibility:public"],
+)

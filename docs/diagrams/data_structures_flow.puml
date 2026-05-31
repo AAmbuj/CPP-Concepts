@@ -1,0 +1,63 @@
+@startuml data_structures_flow
+!theme plain
+skinparam sequenceFontSize 12
+
+title FleetManager - Data Structure Operations Flow
+
+participant "User (GUI)" as user
+participant "FleetManager" as fm
+participant "Doubly Linked List" as dll
+participant "Stack (LIFO)" as stack
+participant "Queue (FIFO)" as queue
+
+== Add Vehicle ==
+user -> fm : addVehicle(car)
+fm -> dll : insert at tail O(1)
+dll --> fm : size++
+fm --> user : vehicle added
+
+== Remove Vehicle ==
+user -> fm : removeVehicle(index)
+fm -> dll : traverse to index O(n)
+dll -> dll : unlink node
+dll --> fm : size--
+fm --> user : vehicle removed
+
+== Stack Operations ==
+user -> fm : push(truck)
+fm -> stack : push to top O(1)
+stack --> fm : done
+
+user -> fm : pop()
+fm -> stack : remove from top O(1)
+stack --> fm : return vehicle
+
+== Queue Operations ==
+user -> fm : enqueue(motorcycle)
+fm -> queue : add to rear O(1)
+queue --> fm : done
+
+user -> fm : dequeue()
+fm -> queue : remove from front O(1)
+queue --> fm : return vehicle
+
+== Sort by Speed (Bubble Sort) ==
+user -> fm : sortBySpeed()
+fm -> dll : bubble sort O(n²)
+loop n passes
+    dll -> dll : compare adjacent nodes
+    dll -> dll : swap if out of order
+end
+dll --> fm : sorted
+fm --> user : fleet sorted
+
+== Search by Make (Linear Search) ==
+user -> fm : searchByMake("BMW")
+fm -> dll : traverse from head O(n)
+loop each node
+    dll -> dll : compare make
+end
+dll --> fm : matching vehicles
+fm --> user : results[]
+
+@enduml

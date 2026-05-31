@@ -1,0 +1,64 @@
+// OOP Design Requirements for Automotive Simulation
+// lobster-trace: req(OOP_REQ)
+
+package Automotive_Requirements
+
+OOP_Requirement REQ_OOP_001 {
+    description = "The system shall define an abstract Vehicle base class with pure virtual functions for accelerate, brake, getFuelConsumptionRate, and getType."
+    rationale = "Demonstrates the Abstraction OOP principle - hiding implementation details behind a clean interface."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Design
+    verification_method = Verification_Type.Inspection
+    oop_concept = OOP_Concept_Type.Abstraction
+}
+
+OOP_Requirement REQ_OOP_002 {
+    description = "The Vehicle class shall encapsulate internal state (speed, fuel, odometer) with private/protected members and provide controlled access via public getters."
+    rationale = "Demonstrates Encapsulation - protecting internal state from unauthorized access."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Design
+    verification_method = Verification_Type.Inspection
+    oop_concept = OOP_Concept_Type.Encapsulation
+}
+
+OOP_Requirement REQ_OOP_003 {
+    description = "The system shall implement Car, Truck, and Motorcycle classes that inherit from the Vehicle abstract base class."
+    rationale = "Demonstrates Inheritance - code reuse and specialization through IS-A relationships."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Design
+    verification_method = Verification_Type.Inspection
+    oop_concept = OOP_Concept_Type.Inheritance
+}
+
+OOP_Requirement REQ_OOP_004 {
+    description = "Each derived vehicle class shall override accelerate() and brake() with type-specific behavior (e.g., trucks affected by cargo weight, motorcycles accelerate faster)."
+    rationale = "Demonstrates Polymorphism - same interface, different behavior based on object type."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Design
+    verification_method = Verification_Type.Demonstration
+    oop_concept = OOP_Concept_Type.Polymorphism
+}
+
+OOP_Requirement REQ_OOP_005 {
+    description = "The system shall implement an Engine class that is composed into vehicle objects, demonstrating HAS-A relationship."
+    rationale = "Demonstrates Composition - building complex objects from simpler components."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Design
+    verification_method = Verification_Type.Inspection
+    oop_concept = OOP_Concept_Type.Composition
+}
+
+OOP_Requirement REQ_OOP_006 {
+    description = "The system shall support dynamic_cast to access type-specific operations on vehicles at runtime."
+    rationale = "Demonstrates runtime polymorphism and RTTI for type-safe downcasting."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Medium
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    oop_concept = OOP_Concept_Type.Polymorphism
+}

@@ -1,0 +1,45 @@
+load("//bazel:trlc_rules.bzl", "trlc_specification", "trlc_requirements")
+
+
+# Schema definition - collects .rsl type files
+trlc_specification(
+    name = "automotive_spec",
+    srcs = [
+        "schema/automotive.rsl",
+    ],
+)
+
+# OOP Requirements
+trlc_requirements(
+    name = "oop_requirements",
+    srcs = ["oop_requirements.trlc"],
+    spec = [":automotive_spec"],
+    visibility = ["//visibility:public"],
+)
+
+# DSA Requirements
+trlc_requirements(
+    name = "dsa_requirements",
+    srcs = ["dsa_requirements.trlc"],
+    spec = [":automotive_spec"],
+    visibility = ["//visibility:public"],
+)
+
+# GUI Requirements
+trlc_requirements(
+    name = "gui_requirements",
+    srcs = ["gui_requirements.trlc"],
+    spec = [":automotive_spec"],
+    visibility = ["//visibility:public"],
+)
+
+# All requirements grouped
+filegroup(
+    name = "all_requirements",
+    srcs = [
+        ":oop_requirements",
+        ":dsa_requirements",
+        ":gui_requirements",
+    ],
+    visibility = ["//visibility:public"],
+)

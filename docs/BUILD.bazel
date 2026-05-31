@@ -1,0 +1,91 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+load("//bazel:sphinx_rules.bzl", "sphinx_html")
+load("//bazel:doxygen_xml_rule.bzl", "doxygen_xml")
+load("//bazel:plantuml_rule.bzl", "plantuml")
+
+# Render PlantUML diagrams to SVG
+plantuml(
+    name = "diagrams_svg",
+    srcs = [
+        "diagrams/class_architecture.puml",
+        "diagrams/simulation_flow.puml",
+        "diagrams/system_components.puml",
+        "diagrams/data_structures_flow.puml",
+    ],
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+# Doxygen XML generation for Breathe/Sphinx integration
+# Only generates XML (no standalone HTML) - all docs unified in Sphinx
+doxygen_xml(
+    name = "doxygen_xml",
+    srcs = [
+        "//OPPS/AutomotiveSimulation/src/core:vehicle.h",
+        "//OPPS/AutomotiveSimulation/src/core:car.h",
+        "//OPPS/AutomotiveSimulation/src/core:truck.h",
+        "//OPPS/AutomotiveSimulation/src/core:motorcycle.h",
+        "//OPPS/AutomotiveSimulation/src/core:engine.h",
+        "//OPPS/AutomotiveSimulation/src/core:fleet_manager.h",
+        "//OPPS/AutomotiveSimulation/src/gui:simulation_gui.h",
+    ],
+    project_name = "Automotive OOP Simulation",
+    project_brief = "C++ OOP and DSA concepts demonstrated through an automotive simulation with Dear ImGui GUI",
+    doxyfile_extra = [
+        "EXTRACT_ALL = YES",
+        "EXTRACT_PRIVATE = YES",
+        "EXTRACT_STATIC = YES",
+        "BUILTIN_STL_SUPPORT = YES",
+        "HIDE_UNDOC_MEMBERS = NO",
+        "INLINE_SOURCES = YES",
+        "SOURCE_BROWSER = YES",
+        "VERBATIM_HEADERS = YES",
+    ],
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+# Sphinx documentation builder
+py_binary(
+    name = "sphinx_build",
+    srcs = ["//bazel:sphinx_build_main.py"],
+    main = "sphinx_build_main.py",
+    deps = [
+        "@automotive_pip_deps//sphinx",
+        "@automotive_pip_deps//breathe",
+        "@automotive_pip_deps//sphinx_rtd_theme",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# Sphinx HTML documentation (depends on Doxygen XML output)
+# Output: bazel-bin/docs/sphinx_html/ directory with all HTML files
+sphinx_html(
+    name = "sphinx_docs",
+    srcs = [
+        "conf.py",
+        "index.rst",
+        "architecture.rst",
+        "requirements.rst",
+        "traceability.rst",
+        "api/index.rst",
+    ],
+    source_files = [
+        "//OPPS/AutomotiveSimulation/src/core:vehicle.h",
+        "//OPPS/AutomotiveSimulation/src/core:car.h",
+        "//OPPS/AutomotiveSimulation/src/core:truck.h",
+        "//OPPS/AutomotiveSimulation/src/core:motorcycle.h",
+        "//OPPS/AutomotiveSimulation/src/core:engine.h",
+        "//OPPS/AutomotiveSimulation/src/core:fleet_manager.h",
+        "//OPPS/AutomotiveSimulation/src/gui:simulation_gui.h",
+    ],
+    reports = [
+        "//OPPS/AutomotiveSimulation/tracing:traceability_report",
+    ],
+    doxygen = [":doxygen_xml"],
+    diagrams = [":diagrams_svg"],
+    sphinx_build = ":sphinx_build",
+    out_dir = "sphinx_html",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)

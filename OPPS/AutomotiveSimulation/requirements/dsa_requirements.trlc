@@ -1,0 +1,81 @@
+// DSA Requirements for Automotive Fleet Management
+// lobster-trace: req(DSA_REQ)
+
+package Automotive_Requirements
+
+DSA_Requirement REQ_DSA_001 {
+    description = "The FleetManager shall store vehicles in a doubly linked list supporting O(1) insertion at front and back."
+    rationale = "Demonstrates linked list data structure with constant-time insertions."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    data_structure = "Doubly Linked List"
+    complexity = "O(1) insert, O(n) access"
+}
+
+DSA_Requirement REQ_DSA_002 {
+    description = "The FleetManager shall support removal of vehicles by index with O(n) traversal."
+    rationale = "Demonstrates linked list deletion operation requiring node traversal."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    data_structure = "Doubly Linked List"
+    complexity = "O(n)"
+}
+
+DSA_Requirement REQ_DSA_003 {
+    description = "The system shall implement Bubble Sort to sort vehicles by speed with O(n^2) time complexity."
+    rationale = "Demonstrates a simple comparison-based sorting algorithm."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Medium
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    algorithm = "Bubble Sort"
+    complexity = "O(n^2)"
+}
+
+DSA_Requirement REQ_DSA_004 {
+    description = "The system shall implement Insertion Sort to sort vehicles by fuel level with O(n^2) time complexity."
+    rationale = "Demonstrates insertion sort algorithm on a linked list."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Medium
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    algorithm = "Insertion Sort"
+    complexity = "O(n^2)"
+}
+
+DSA_Requirement REQ_DSA_005 {
+    description = "The FleetManager shall support linear search by vehicle make with O(n) time complexity."
+    rationale = "Demonstrates sequential search through a linked list."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Medium
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    algorithm = "Linear Search"
+    complexity = "O(n)"
+}
+
+DSA_Requirement REQ_DSA_006 {
+    description = "The FleetManager shall provide Stack operations (push/pop/peek) using the linked list as underlying storage."
+    rationale = "Demonstrates LIFO data structure implemented on top of a linked list."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    data_structure = "Stack (LIFO)"
+    complexity = "O(1) push/pop"
+}
+
+DSA_Requirement REQ_DSA_007 {
+    description = "The FleetManager shall provide Queue operations (enqueue/dequeue) using the linked list as underlying storage."
+    rationale = "Demonstrates FIFO data structure implemented on top of a linked list."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Functional
+    verification_method = Verification_Type.Demonstration
+    data_structure = "Queue (FIFO)"
+    complexity = "O(1) enqueue/dequeue"
+}

@@ -1,0 +1,18 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+exports_files(
+    ["simulation_gui.h"],
+    visibility = ["//docs:__pkg__"],
+)
+
+cc_binary(
+    name = "automotive_simulation",
+    srcs = [
+        "main.cpp",
+        "simulation_gui.h",
+    ],
+    deps = [
+        "//OPPS/AutomotiveSimulation/src/core",
+        "@imgui",
+    ],
+)

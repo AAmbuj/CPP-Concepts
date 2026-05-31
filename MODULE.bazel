@@ -1,0 +1,69 @@
+module(
+    name = "automotive_simulation",
+    version = "1.0.0",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "rules_python", version = "1.7.0")
+bazel_dep(name = "platforms", version = "0.0.10")
+bazel_dep(name = "rules_doxygen", version = "2.6.3")
+
+# Doxygen toolchain - downloads doxygen binary automatically
+doxygen_extension = use_extension("@rules_doxygen//:extensions.bzl", "doxygen_extension")
+use_repo(doxygen_extension, "doxygen")
+
+# Python toolchain setup (needed by TRLC and Lobster tools)
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)
+
+# Pip dependencies: TRLC + Lobster tools accessed as Bazel packages
+# Sources:
+#   - https://github.com/bmw-software-engineering/trlc
+#   - https://github.com/bmw-software-engineering/lobster
+#   - https://github.com/eclipse-score/tooling
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "automotive_pip_deps",
+    python_version = "3.12",
+    requirements_lock = "//:requirements_lock.txt",
+    experimental_requirement_cycles = {
+        "lobster": [
+            "bmw-lobster-core",
+            "bmw-lobster-tool-trlc",
+            "bmw-lobster-tool-cpp",
+        ],
+    },
+)
+use_repo(pip, "automotive_pip_deps")
+
+# Dear ImGui + GLFW + OpenGL dependencies via http_archive
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+# PlantUML jar for diagram rendering
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "plantuml_jar",
+    downloaded_file_path = "plantuml.jar",
+    sha256 = "e34c12bbe9944f1f338ca3d88c9b116b86300cc8e90b35c4086b825b5ae96d24",
+    url = "https://github.com/plantuml/plantuml/releases/download/v1.2024.7/plantuml-1.2024.7.jar",
+)
+
+http_archive(
+    name = "imgui",
+    build_file = "//third_party:imgui.BUILD",
+    sha256 = "5d9dc738af74efa357f2a9fc39fe4a28d29ef1dfc725dd2977ccf3f3194e996e",
+    strip_prefix = "imgui-1.90.4",
+    url = "https://github.com/ocornut/imgui/archive/refs/tags/v1.90.4.tar.gz",
+)
+
+http_archive(
+    name = "glfw",
+    build_file = "//third_party:glfw.BUILD",
+    sha256 = "55261410f8c3a9cc47ce8303468a90f40a653cd8f25fb968b12440624fb26d08",
+    strip_prefix = "glfw-3.3.9",
+    url = "https://github.com/glfw/glfw/releases/download/3.3.9/glfw-3.3.9.zip",
+)

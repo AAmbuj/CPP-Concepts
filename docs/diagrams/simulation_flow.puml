@@ -1,0 +1,63 @@
+@startuml simulation_flow
+!theme plain
+skinparam activityFontSize 12
+skinparam noteFontSize 11
+
+title Automotive Simulation - Runtime Flow
+
+start
+
+:Initialize GLFW + OpenGL Context;
+:Create ImGui Context;
+:Initialize FleetManager;
+
+:Add Default Vehicles
+(Car, Truck, Motorcycle);
+
+while (Window Open?) is (yes)
+    :Poll Input Events;
+    :Start ImGui Frame;
+
+    fork
+        :Render Fleet Overview Panel|
+        note right
+            Display all vehicles
+            in doubly linked list
+            with live stats
+        end note
+    fork again
+        :Render Vehicle Controls Panel|
+        note right
+            Accelerate / Brake
+            Turbo toggle (Car)
+            Load cargo (Truck)
+            Wheelie (Motorcycle)
+        end note
+    fork again
+        :Render DSA Operations Panel|
+        note right
+            Sort by Speed/Fuel
+            Search by Make
+            Stack Push/Pop
+            Queue Enqueue/Dequeue
+        end note
+    end fork
+
+    if (Simulation Running?) then (yes)
+        :Calculate Delta Time;
+        :Update All Vehicles
+        (speed, fuel, odometer);
+        :Update Engine States
+        (RPM, temperature);
+    endif
+
+    :Render ImGui Frame;
+    :Swap Buffers;
+endwhile (no)
+
+:Cleanup ImGui;
+:Destroy GLFW Window;
+
+stop
+
+@enduml

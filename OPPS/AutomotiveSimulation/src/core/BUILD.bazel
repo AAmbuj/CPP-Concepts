@@ -1,0 +1,26 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+exports_files(
+    [
+        "vehicle.h",
+        "car.h",
+        "truck.h",
+        "motorcycle.h",
+        "engine.h",
+        "fleet_manager.h",
+    ],
+    visibility = ["//docs:__pkg__"],
+)
+
+cc_library(
+    name = "core",
+    hdrs = [
+        "vehicle.h",
+        "car.h",
+        "truck.h",
+        "motorcycle.h",
+        "engine.h",
+        "fleet_manager.h",
+    ],
+    visibility = ["//OPPS/AutomotiveSimulation/src/gui:__pkg__"],
+)

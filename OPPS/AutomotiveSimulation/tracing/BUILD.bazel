@@ -1,0 +1,23 @@
+load("//bazel:lobster_rules.bzl", "lobster_trlc", "lobster_report")
+
+# Extract tracing items from TRLC requirements
+lobster_trlc(
+    name = "lobster_trlc_trace",
+    requirements = [
+        "//OPPS/AutomotiveSimulation/requirements:oop_requirements",
+        "//OPPS/AutomotiveSimulation/requirements:dsa_requirements",
+        "//OPPS/AutomotiveSimulation/requirements:gui_requirements",
+    ],
+    config = ":lobster-trlc.conf",
+)
+
+# Lobster traceability report - generates HTML report
+lobster_report(
+    name = "traceability_report",
+    inputs = [
+        ":lobster_trlc_trace",
+    ],
+    input_names = ["Requirements"],
+    input_kinds = ["requirements"],
+    visibility = ["//docs:__pkg__"],
+)

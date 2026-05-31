@@ -1,0 +1,59 @@
+// GUI Requirements for Automotive Simulation Visualization
+// lobster-trace: req(GUI_REQ)
+
+package Automotive_Requirements
+
+GUI_Requirement REQ_GUI_001 {
+    description = "The system shall provide a Dear ImGui window displaying the vehicle fleet as a table with type, make/model, speed, fuel, and state columns."
+    rationale = "Provides real-time fleet overview for simulation monitoring."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Interface
+    verification_method = Verification_Type.Demonstration
+    gui_component = "Fleet Manager Window"
+    interaction = "Select vehicle from table"
+}
+
+GUI_Requirement REQ_GUI_002 {
+    description = "The system shall provide a vehicle detail window with controls to accelerate, brake, start/stop engine, and refuel the selected vehicle."
+    rationale = "Allows interactive demonstration of polymorphic behavior."
+    status = Status_Type.Implemented
+    priority = Priority_Type.Critical
+    category = Category_Type.Interface
+    verification_method = Verification_Type.Demonstration
+    gui_component = "Vehicle Detail Window"
+    interaction = "Accelerate, Brake, Start/Stop Engine, Refuel"
+}
+
+GUI_Requirement REQ_GUI_003 {
+    description = "The vehicle detail window shall display type-specific controls using dynamic_cast (turbo for Car, cargo for Truck, wheelie status for Motorcycle)."
+    rationale = "Demonstrates polymorphism and RTTI in the GUI layer."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Interface
+    verification_method = Verification_Type.Demonstration
+    gui_component = "Vehicle Detail Window"
+    interaction = "Type-specific actions"
+}
+
+GUI_Requirement REQ_GUI_004 {
+    description = "The system shall provide a DSA operations window with linked list visualization showing nodes connected by arrows."
+    rationale = "Visualizes the underlying data structure for educational purposes."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Interface
+    verification_method = Verification_Type.Demonstration
+    gui_component = "DSA Operations Window"
+    interaction = "Add/Remove/Sort/Search vehicles"
+}
+
+GUI_Requirement REQ_GUI_005 {
+    description = "The system shall provide simulation controls (play/pause, speed multiplier, reset) for real-time vehicle updates."
+    rationale = "Allows controlling the simulation for observation and testing."
+    status = Status_Type.Implemented
+    priority = Priority_Type.High
+    category = Category_Type.Interface
+    verification_method = Verification_Type.Demonstration
+    gui_component = "Simulation Control Panel"
+    interaction = "Play/Pause, Speed Slider, Reset"
+}

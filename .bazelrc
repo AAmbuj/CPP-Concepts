@@ -1,0 +1,19 @@
+# C++ standard
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Build performance
+build --jobs=auto
+build --disk_cache=~/.cache/bazel-disk-cache
+build --repository_cache=~/.cache/bazel-repo-cache
+
+# Stricter sandboxing for reproducibility
+build --sandbox_default_allow_network=false
+build --incompatible_strict_action_env
+
+# Test settings
+test --test_output=errors
+test --test_verbose_timeout_warnings
+
+# Convenience aliases
+build:docs --//docs:sphinx_docs
